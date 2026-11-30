@@ -33,3 +33,9 @@ I reviewed the existing failed sign-in alert rule and discovered that its thresh
 The suspicious account generated only 60 failed attempts, meaning the activity never reached the configured threshold.
 
 Although the authentication logs were available, the alert was configured too high to detect the suspicious activity, creating a gap in automated detection.
+## What I Would Do
+
+- **Restore Diagnostic Logging:** Re-enable diagnostic logging on the storage account to restore visibility into storage operations. However, this will not recover logs that were never collected.
+- **Enforce Azure Policy:** Configure Azure Policy to automatically deploy required diagnostic settings and identify non-compliant storage accounts.
+- **Monitor Diagnostic Setting Deletions:** Create an Azure Activity Log alert to notify the security team whenever diagnostic settings are deleted.
+- **Improve Sign-In Detection:** Adjust the failed sign-in alert threshold based on normal authentication activity, narrow its detection scope, and maintain an Azure Workbook to visualize anomalies that automated alerts may miss.
