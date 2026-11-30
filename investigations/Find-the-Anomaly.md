@@ -16,3 +16,20 @@ I filtered the authentication logs for failed sign-ins, grouped the results by u
 One account stood out with 60 failed sign-in attempts, far more serious than the others. I narrowed my investigation to that account and examined its timestamps, source IP address, authentication results, and user agent.
 
 I identified a successful sign-in associated with the same source IP address as the failed attempts. This pattern was consistent with a brute-force attack resulting in a potential account compromise.
+## The Gap
+
+### Disabled Diagnostic Logging
+
+I investigated the AzureActivity logs using KQL and discovered that a storage account's diagnostic setting had been deleted.
+
+This is consistent with a defense-evasion technique known as Defense Impairment (MITRE ATT&CK T1685).
+
+Without diagnostic logging, the security team loses visibility into storage read, write, and delete operations, making it difficult to investigate potential data theft, unauthorized access, and data tampering.
+
+### Misconfigured Alert Threshold
+
+I reviewed the existing failed sign-in alert rule and discovered that its threshold was configured to trigger at 500 or more failed authentication attempts per user.
+
+The suspicious account generated only 60 failed attempts, meaning the activity never reached the configured threshold.
+
+Although the authentication logs were available, the alert was configured too high to detect the suspicious activity, creating a gap in automated detection.
