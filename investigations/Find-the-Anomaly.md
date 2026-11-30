@@ -42,3 +42,10 @@ Although the authentication logs were available, the alert was configured too hi
 ## The Sign-Off
 
 I completed the simulated threat hunt by investigating authentication logs, identifying a potential account compromise, uncovering disabled diagnostic logging and a misconfigured alert threshold, and confirming the anomaly through an Azure Workbook.
+## Anomaly Visualization
+
+![Sign-In Anomaly](find-the-anomaly/screenshots/sign-in-anomaly.png)
+
+This sanitized visualization demonstrates how a spike
+in failed authentication attempts stands out against
+normal sign-in activity.
