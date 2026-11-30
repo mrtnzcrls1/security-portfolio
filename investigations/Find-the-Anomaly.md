@@ -39,3 +39,6 @@ Although the authentication logs were available, the alert was configured too hi
 - **Enforce Azure Policy:** Configure Azure Policy to automatically deploy required diagnostic settings and identify non-compliant storage accounts.
 - **Monitor Diagnostic Setting Deletions:** Create an Azure Activity Log alert to notify the security team whenever diagnostic settings are deleted.
 - **Improve Sign-In Detection:** Adjust the failed sign-in alert threshold based on normal authentication activity, narrow its detection scope, and maintain an Azure Workbook to visualize anomalies that automated alerts may miss.
+## The Sign-Off
+
+I completed the simulated threat hunt by investigating authentication logs, identifying a potential account compromise, uncovering disabled diagnostic logging and a misconfigured alert threshold, and confirming the anomaly through an Azure Workbook.
